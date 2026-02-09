@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti 💕</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(135deg,#ffb6c1,#ffc0cb);
+    font-family: Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    width:90%;
+    max-width:380px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.25);
+    z-index:10;
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+button{
+    padding:14px 26px;
+    font-size:18px;
+    border:none;
+    border-radius:15px;
+    margin:12px;
+    cursor:pointer;
+    transition:all .3s ease;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background:#ffd6e0;
+}
+
+#message{
+    margin-top:20px;
+    color:#ff4d6d;
+    font-size:18px;
+}
+
+/* Mensaje final */
+.final{
+    position:fixed;
+    inset:0;
+    background: linear-gradient(135deg,#ffb6c1,#ffc0cb);
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    z-index:50;
+}
+
+.final h2{
+    font-size:28px;
+    color:#ff4d6d;
+}
+
+.final img{
+    width:220px;
+    margin:20px 0;
+    border-radius:20px;
+}
+
+/* Cronómetro */
+.timer{
+    font-size:16px;
+    color:#444;
+    margin-top:10px;
+}
+
+/* Corazones */
+.heart{
+    position:absolute;
+    font-size:22px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>🌸 ¿Quieres ser mi San Valentín? 🌸</h1>
+
+    <button id="yes">Sí 💖</button>
+    <button id="no">No 🙈</button>
+
+    <p id="message"></p>
+
+    <div class="timer" id="timer"></div>
+</div>
+
+<!-- Pantalla final -->
+<div class="final" id="final">
+    <h2>
+        💕 Gracias por decir que sí 🥰<br>
+        Me haces muy feliz 💖<br>
+        Nos veremos pronto 🌸
+    </h2>
+
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdzJmdmNwNXl2M3Y1Zm1wOXl4d3o0cndsdDRxbTJnM2k4dXU1eWx3NCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/MDJ9IbxxvDUQM/giphy.gif" alt="Abrazo">
+
+    <div class="timer" id="finalTimer"></div>
+</div>
+
+<script>
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const msg = document.getElementById("message");
+const final = document.getElementById("final");
+const timer = document.getElementById("timer");
+const finalTimer = document.getElementById("finalTimer");
+
+let scale = 1;
+
+// Touch + mouse
+function moveNo(){
+    const x = Math.random()*(window.innerWidth-120);
+    const y = Math.random()*(window.innerHeight-120);
+    no.style.position="absolute";
+    no.style.left=x+"px";
+    no.style.top=y+"px";
+
+    scale += 0.18;
+    yes.style.transform=`scale(${scale})`;
+    msg.textContent="🥺 El sí se ve cada vez mejor 💗";
+}
+
+no.addEventListener("mouseover", moveNo);
+no.addEventListener("touchstart", moveNo);
+
+// Al decir SÍ
+yes.addEventListener("click", ()=>{
+    document.getElementById("card").style.display="none";
+    final.style.display="flex";
+    hearts(40);
+});
+
+// Cronómetro
+const startDate = new Date("2024-07-09T00:00:00");
+// 👉 si quieres hasta 14 febrero 2026 usa esta línea:
+// const endDate = new Date("2026-02-14T00:00:00");
+
+function updateTimer(){
+    const now = new Date(); // o usa endDate
+    let diff = now - startDate;
+
+    const days = Math.floor(diff/(1000*60*60*24));
+    const hours = Math.floor((diff/(1000*60*60))%24);
+    const minutes = Math.floor((diff/(1000*60))%60);
+
+    const text = `⏳ Juntos hace ${days} días, ${hours} horas y ${minutes} minutos 💖`;
+    timer.textContent = text;
+    finalTimer.textContent = text;
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+// Corazones
+function hearts(n){
+    for(let i=0;i<n;i++){
+        const h=document.createElement("div");
+        h.className="heart";
+        h.textContent=["💖","💕","💘","🌸"][Math.floor(Math.random()*4)];
+        h.style.left=Math.random()*100+"vw";
+        h.style.animationDuration=(Math.random()*3+3)+"s";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    }
+}
+</script>
+
+</body>
+</html>
